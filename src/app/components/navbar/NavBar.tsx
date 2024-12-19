@@ -8,9 +8,9 @@ import { FaMapMarkerAlt, FaSpa, FaPhone, FaHotel, FaBars } from "react-icons/fa"
 export const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Función para manejar el clic en un botón del menú
+  // Función para manejar el clic en los botones del menú
   const handleNavClick = () => {
-    setIsMenuOpen(false);
+    setIsMenuOpen(false); // Cierra el menú
   };
 
   return (
@@ -31,7 +31,7 @@ export const NavBar = () => {
       {/* Menú hamburguesa para pantallas pequeñas */}
       <div className="sm:hidden flex items-center">
         <button
-          className="text-white text-3xl p-2" // Aumenta el tamaño del ícono
+          className="text-white text-3xl p-2" // Botón visible y grande
           onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
           <FaBars />
@@ -45,29 +45,28 @@ export const NavBar = () => {
             icon={<FaHotel />}
             label="Nosotros"
             href="/AboutUs"
-            onClick={handleNavClick} // Cierra el menú al hacer clic
+            onClick={handleNavClick} // Cierra el menú
           />
           <NavButton
             icon={<FaMapMarkerAlt />}
             label="Destinos"
             href="/Destinations"
-            onClick={handleNavClick} // Cierra el menú al hacer clic
+            onClick={handleNavClick} // Cierra el menú
           />
           <NavButton
             icon={<FaSpa />}
             label="Spa"
             href="/SPA&Wellness"
-            onClick={handleNavClick} // Cierra el menú al hacer clic
+            onClick={handleNavClick} // Cierra el menú
           />
           <NavButton
             icon={<FaPhone />}
             label="Contáctanos"
             href="/Contact"
-            onClick={handleNavClick} // Cierra el menú al hacer clic
+            onClick={handleNavClick} // Cierra el menú
           />
         </div>
       )}
     </nav>
   );
 };
-

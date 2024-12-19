@@ -8,10 +8,10 @@ interface NavButtonProps {
   icon: ReactNode; // Ícono de React Icons
   label: string; // Texto del botón
   href: string; // Ruta del enlace
-  onClick?: () => void;
+  onClick?: () => void; // Prop opcional para manejar clics
 }
 
-export const NavButton = ({ icon, label, href }: NavButtonProps) => {
+export const NavButton = ({ icon, label, href, onClick }: NavButtonProps) => {
   const pathname = usePathname(); // Obtiene la ruta actual
 
   // Determina si el botón está activo
@@ -20,6 +20,7 @@ export const NavButton = ({ icon, label, href }: NavButtonProps) => {
   return (
     <Link
       href={href}
+      onClick={onClick} // Llama al evento onClick si existe
       className={`flex items-center justify-center gap-2 sm:gap-4 px-4 py-2 sm:px-6 sm:py-3 rounded-full transition-colors duration-300 hover:scale-105 ${
         isActive ? "bg-secondary" : "bg-primary"
       } text-white`}
@@ -32,5 +33,3 @@ export const NavButton = ({ icon, label, href }: NavButtonProps) => {
     </Link>
   );
 };
-
-
