@@ -1,25 +1,23 @@
-import Link from "next/link"
-import Image from "next/image"
-
+import Link from "next/link";
+import Image from "next/image";
 
 export const Logo = () => {
   return (
-<div className="relative">
-  <div className="bg-secondary rounded-full p-2 shadow-lg shadow-secondary/50 hover:shadow-secondary/100 transition-shadow duration-300">
-    <Link href="/">
-      <Image
-        src={"/img/logo.png"}
-        alt={"logo"}
-        width={200}
-        height={200}
-        priority
-        className="rounded-full"
-      />
-    </Link>
-  </div>
-</div>
-
-  )
-}
-
+    <div className="relative flex items-center justify-center">
+      <div className="bg-secondary rounded-full shadow-lg shadow-secondary/50 hover:shadow-secondary/100 transition-shadow duration-300">
+        <Link href="/">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-32 lg:h-32 rounded-full overflow-hidden">
+            <Image
+              src="/img/logo.png"
+              alt="logo"
+              fill
+              priority
+              className="object-cover"
+            />
+          </div>
+        </Link>
+      </div>
+    </div>
+  );
+};
 
