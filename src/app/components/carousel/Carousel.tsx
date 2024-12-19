@@ -1,12 +1,41 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import Image from "next/image";
-import images from "./carouselImages.json"; // Ruta del archivo JSON
 
 export const Carousels = () => {
+  const [images, setImages] = useState<
+    { src: string; alt: string; caption: string }[]
+  >([]);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      try {
+        const response = await fetch("/api/images");
+
+        if (!response.ok) {
+          throw new Error(`Error al cargar las imágenes: ${response.statusText}`);
+        }
+
+        const data = await response.json();
+        setImages(data);
+      } catch (error) {
+        console.error("Error al cargar las imágenes:", error);
+        setError("No se pudieron cargar las imágenes. Intenta nuevamente.");
+      }
+    };
+
+    fetchImages();
+  }, []);
+
+  if (error) {
+    return <div className="text-center text-red-500">{error}</div>;
+  }
+
   return (
     <div className="w-screen h-screen">
       <Swiper
