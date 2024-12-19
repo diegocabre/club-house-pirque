@@ -8,6 +8,7 @@ interface NavButtonProps {
   icon: ReactNode; // Ícono de React Icons
   label: string; // Texto del botón
   href: string; // Ruta del enlace
+  onClick?: () => void;
 }
 
 export const NavButton = ({ icon, label, href }: NavButtonProps) => {
