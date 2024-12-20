@@ -22,7 +22,12 @@ export const Carousels = () => {
         }
 
         const data = await response.json();
-        setImages(data);
+
+        // Filtrar imágenes con la categoría "carousel"
+        const carouselImages = data.filter(
+          (image: { category: string }) => image.category === "carousel"
+        );
+        setImages(carouselImages);
       } catch (error) {
         console.error("Error al cargar las imágenes:", error);
         setError("No se pudieron cargar las imágenes. Intenta nuevamente.");
@@ -69,3 +74,4 @@ export const Carousels = () => {
     </div>
   );
 };
+
