@@ -13,6 +13,8 @@ interface ImageData {
 export default function AboutUsPage() {
   const [aboutUsImages, setAboutUsImages] = useState<ImageData[]>([]);
   const [aboutUs2Images, setAboutUs2Images] = useState<ImageData[]>([]);
+  const [loading, setLoading] = useState(true); // Estado de carga
+  const [error, setError] = useState<string | null>(null); // Estado de error
 
   useEffect(() => {
     const fetchImages = async () => {
@@ -34,13 +36,24 @@ export default function AboutUsPage() {
         // Asignar imágenes filtradas a los estados correspondientes
         setAboutUsImages(filteredImages.aboutUs);
         setAboutUs2Images(filteredImages.aboutUs2);
-      } catch (error) {
-        console.error("Error al cargar las imágenes:", error);
+        setLoading(false); // Finaliza la carga
+      } catch (err) {
+        console.error("Error al cargar las imágenes:", err);
+        setError("Error al cargar las imágenes.");
+        setLoading(false); // Finaliza la carga
       }
     };
 
     fetchImages();
   }, []);
+
+  if (loading) {
+    return <div className="text-center text-gray-500">Cargando imágenes...</div>;
+  }
+
+  if (error) {
+    return <div className="text-center text-red-500">{error}</div>;
+  }
 
   return (
     <div className="flex flex-col mx-auto px-4 py-8 space-y-16 max-w-7xl">
@@ -64,8 +77,8 @@ export default function AboutUsPage() {
       {/* Storytelling Section: about-us */}
       <section className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
         <div className="sm:w-1/2 space-y-4 text-primary px-4">
-          <h2 className="text-2xl sm:text-3xl font-semibold">Nuestra Historia</h2>
-          <p className="text-lg sm:text-xl leading-relaxed">
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold">Nuestra Historia</h2>
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed">
             Club House Pirque es mucho más que un hotel: es un hogar lejos de
             casa. Con solo 12 habitaciones, hemos creado un espacio íntimo donde
             el servicio personalizado y el ambiente familiar son nuestra prioridad.
@@ -75,11 +88,11 @@ export default function AboutUsPage() {
           </p>
         </div>
 
-        <div className="sm:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="sm:w-1/2 grid grid-cols-2 gap-4 sm:gap-6">
           {aboutUsImages.map((image, index) => (
             <div
               key={index}
-              className="relative w-full h-68 sm:h-60 rounded-lg shadow-lg overflow-hidden"
+              className="relative w-full h-40 sm:h-48 md:h-60 rounded-lg shadow-lg overflow-hidden"
             >
               <Image
                 src={image.src}
@@ -95,11 +108,11 @@ export default function AboutUsPage() {
 
       {/* Storytelling Section: about-us2 */}
       <section className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
-        <div className="sm:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <div className="sm:w-1/2 grid grid-cols-2 gap-4 sm:gap-6">
           {aboutUs2Images.map((image, index) => (
             <div
               key={index}
-              className="relative w-full h-48 sm:h-60 rounded-lg shadow-lg overflow-hidden"
+              className="relative w-full h-40 sm:h-48 md:h-60 rounded-lg shadow-lg overflow-hidden"
             >
               <Image
                 src={image.src}
@@ -112,7 +125,7 @@ export default function AboutUsPage() {
           ))}
         </div>
         <div className="sm:w-1/2 space-y-4 text-primary px-4">
-          <p className="text-lg sm:text-xl leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl leading-relaxed">
             Este sueño comenzó en 2023, cuando Walter Alvear Prelle, Ingeniero Comercial con una exitosa trayectoria en negocios, finanzas y el mundo corporativo, decidió dar un giro en su vida profesional. Inspirado por el deseo de crear un proyecto familiar, Walter fundó Club House Pirque con el objetivo de ofrecer un espacio cálido e integral, donde cada visitante pueda desconectarse del estrés cotidiano y reconectarse con lo esencial: la naturaleza, la tranquilidad y el valor de compartir en familia.
           </p>
         </div>
