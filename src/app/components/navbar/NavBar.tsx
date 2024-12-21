@@ -16,7 +16,7 @@ export const NavBar = () => {
   return (
     <nav className="fixed top-0 left-0 w-full bg-black bg-opacity-10 text-primary backdrop-blur-md z-50 flex justify-between items-center px-4 py-3">
       {/* Logo */}
-      <div className="flex items-center">
+      <div className="relative flex items-center">
         <Logo />
       </div>
 

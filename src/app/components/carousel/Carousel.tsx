@@ -6,10 +6,15 @@ import { Autoplay } from "swiper/modules";
 import "swiper/css";
 import Image from "next/image";
 
+interface ImageData {
+  src: string;
+  alt: string;
+  caption: string;
+  category: string;
+}
+
 export const Carousels = () => {
-  const [images, setImages] = useState<
-    { src: string; alt: string; caption: string }[]
-  >([]);
+  const [images, setImages] = useState<ImageData[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -24,9 +29,7 @@ export const Carousels = () => {
         const data = await response.json();
 
         // Filtrar imágenes con la categoría "carousel"
-        const carouselImages = data.filter(
-          (image: { category: string }) => image.category === "carousel"
-        );
+        const carouselImages = data.filter((image: ImageData) => image.category === "carousel");
         setImages(carouselImages);
       } catch (error) {
         console.error("Error al cargar las imágenes:", error);
@@ -45,13 +48,14 @@ export const Carousels = () => {
     <div className="w-screen h-screen">
       <Swiper
         modules={[Autoplay]}
-        loop
+        loop={images.length > 1} // Habilitar loop solo si hay más de una imagen
         autoplay={{
           delay: 5000,
           disableOnInteraction: false,
         }}
         spaceBetween={0}
         slidesPerView={1}
+        slidesPerGroup={1}
         className="w-full h-full"
       >
         {images.map((image, index) => (
@@ -74,4 +78,3 @@ export const Carousels = () => {
     </div>
   );
 };
-
