@@ -33,8 +33,6 @@ export default function DestinationsPage() {
               alt={image.alt}
               fill
               priority={index === 0} // Prioriza la primera imagen
-              placeholder="blur"
-              blurDataURL="/img/placeholder.jpg" // Imagen borrosa para carga inicial
               className="object-cover"
             />
             <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 p-4 text-white">

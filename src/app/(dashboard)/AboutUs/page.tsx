@@ -30,12 +30,18 @@ export default function AboutUsPage() {
     images,
     title,
     description,
+    reverse,
   }: {
     images: ImageData[];
     title: string;
     description: string;
+    reverse?: boolean;
   }) => (
-    <section className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
+    <section
+      className={`flex flex-col ${
+        reverse ? "sm:flex-row-reverse" : "sm:flex-row"
+      } items-center sm:items-start gap-8`}
+    >
       <div className="sm:w-1/2 space-y-4 text-primary px-4">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold">{title}</h2>
         <p className="text-base sm:text-lg md:text-xl leading-relaxed">{description}</p>
@@ -95,7 +101,9 @@ export default function AboutUsPage() {
         images={aboutUs2Images}
         title=""
         description="Este sueño comenzó en 2023, cuando Walter Alvear Prelle, Ingeniero Comercial con una exitosa trayectoria en negocios, finanzas y el mundo corporativo, decidió dar un giro en su vida profesional. Inspirado por el deseo de crear un proyecto familiar, Walter fundó Club House Pirque con el objetivo de ofrecer un espacio cálido e integral, donde cada visitante pueda desconectarse del estrés cotidiano y reconectarse con lo esencial: la naturaleza, la tranquilidad y el valor de compartir en familia."
+        reverse // Pasa `reverse` para invertir el orden
       />
     </div>
   );
 }
+
