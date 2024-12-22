@@ -17,14 +17,16 @@ const imageData: ImageData[] = [
   { src: "/img/reception.jpg", alt: "Recepción", category: "about-us2" },
 ];
 
-// Filtrar imágenes por categoría
-const filterImagesByCategory = (category: string): ImageData[] => {
-  return imageData.filter((image) => image.category === category);
+// Filtrar imágenes por categoría y limitar en pantallas pequeñas
+const filterImagesByCategory = (category: string, isSmallScreen: boolean): ImageData[] => {
+  const filteredImages = imageData.filter((image) => image.category === category);
+  return isSmallScreen ? filteredImages.slice(0, 1) : filteredImages;
 };
 
 export default function AboutUsPage() {
-  const aboutUsImages = filterImagesByCategory("about-us");
-  const aboutUs2Images = filterImagesByCategory("about-us2");
+  const isSmallScreen = typeof window !== "undefined" && window.innerWidth <= 640;
+  const aboutUsImages = filterImagesByCategory("about-us", isSmallScreen);
+  const aboutUs2Images = filterImagesByCategory("about-us2", isSmallScreen);
 
   const ImageSection = ({
     images,
@@ -38,14 +40,13 @@ export default function AboutUsPage() {
     reverse?: boolean;
   }) => (
     <section
-      className={`flex flex-col ${reverse ? "sm:flex-row-reverse" : "sm:flex-row"
-        } items-center sm:items-start gap-8`}
+      className={`flex flex-col ${reverse ? "sm:flex-row-reverse" : "sm:flex-row"} items-center gap-8`}
     >
       <div className="sm:w-1/2 space-y-4 text-primary px-4">
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold">{title}</h2>
-        <p className="text-base sm:text-lg md:text-xl leading-relaxed">{description}</p>
+        <h2 className="text-lg sm:text-xl md:text-2xl font-semibold">{title}</h2>
+        <p className="text-sm sm:text-base md:text-lg leading-relaxed">{description}</p>
       </div>
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 sm:gap-6 sm:w-1/2 relative">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 sm:w-1/2 relative">
         {images.length > 0 ? (
           images.map((image, index) => (
             <div
@@ -56,7 +57,8 @@ export default function AboutUsPage() {
                 src={image.src}
                 alt={image.alt}
                 fill
-                priority
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                priority={index === 0} // Solo la primera imagen tiene prioridad
                 className="object-cover hover:scale-105 transition-transform duration-300"
               />
             </div>
@@ -69,7 +71,7 @@ export default function AboutUsPage() {
   );
 
   return (
-    <div className="flex flex-col mx-auto px-4 py-8 space-y-16 max-w-7xl">
+    <div className="flex flex-col mx-auto px-4 space-y-12 max-w-7xl pt-16">
       {/* Hero Section */}
       <section className="relative w-full h-[50vh] sm:h-[70vh] flex items-center justify-center text-center text-white">
         <div className="absolute inset-0">
@@ -77,6 +79,7 @@ export default function AboutUsPage() {
             src="/img/logo2.png"
             alt="About Us"
             fill
+            sizes="100vw"
             priority
             className="object-cover opacity-50"
           />
@@ -98,11 +101,10 @@ export default function AboutUsPage() {
       {/* Storytelling Section: about-us2 */}
       <ImageSection
         images={aboutUs2Images}
-        title=""
+        title="El Sueño Familiar"
         description="Este sueño comenzó en 2023, cuando Walter Alvear Prelle, Ingeniero Comercial con una exitosa trayectoria en negocios, finanzas y el mundo corporativo, decidió dar un giro en su vida profesional. Inspirado por el deseo de crear un proyecto familiar, Walter fundó Club House Pirque con el objetivo de ofrecer un espacio cálido e integral, donde cada visitante pueda desconectarse del estrés cotidiano y reconectarse con lo esencial: la naturaleza, la tranquilidad y el valor de compartir en familia."
         reverse // Pasa `reverse` para invertir el orden
       />
     </div>
   );
 }
-

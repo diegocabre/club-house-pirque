@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-
-
 import "./globals.css";
 import { Poppins } from "next/font/google";
 import { NavBar } from "./components/navbar/NavBar";
 import { Footer } from "./components/footer/Footer";
+import { CallToAction } from "./components/calltoaction/CallToAction";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -23,12 +22,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${poppins.variable} antialiased mt-70`}>
+    <html lang="es">
+      <body
+        className={`${poppins.variable} antialiased pt-16 md:pt-20 lg:pt-24`}
+      >
+        {/* Mobile-first: El padding-top escala según el tamaño de pantalla */}
         <NavBar />
-        {children}
+        <main className="flex flex-col">
+          {children}
+        </main>
+        <CallToAction
+          title="Reserva tu estadía hoy y vive momentos inolvidables con quienes más quieres."
+          buttonText="Reserva ahora"
+          buttonHref="#"
+        />
         <Footer />
       </body>
     </html>
   );
 }
+
+
+

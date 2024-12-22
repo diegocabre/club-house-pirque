@@ -1,5 +1,4 @@
 "use client";
-
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -38,9 +37,9 @@ export const Carousels = () => {
               src={image.src}
               alt={image.alt}
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority={index === 0}
               className="object-cover"
-              unoptimized
             />
             <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 p-4 text-white">
               <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-center">
@@ -53,3 +52,4 @@ export const Carousels = () => {
     </div>
   );
 };
+

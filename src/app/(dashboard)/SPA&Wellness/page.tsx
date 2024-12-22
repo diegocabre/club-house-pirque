@@ -17,10 +17,10 @@ const spaImages: ImageData[] = [
 
 export default function SpaAndWellnessPage() {
   return (
-    <div className="flex flex-col mx-auto px-4 py-8 space-y-16 max-w-7xl mt-16">
+    <div className="flex flex-col mx-auto px-4 pt-20 space-y-12 max-w-7xl h-auto">
       {/* Header Section */}
-      <section className="text-center">
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-8">Spa & Wellness</h1>
+      <section className="text-center mt-4">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-6 mt-10">Spa & Wellness</h1>
         <p className="text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed">
           Tu bienestar, nuestra prioridad. En Club House Pirque, creemos que el cuidado personal es esencial para una vida plena. Nuestro SPA & Wellness te ofrece un espacio diseñado para relajarte, desconectarte y recargar energías. Desde terapias relajantes hasta masajes revitalizantes, aquí encontrarás el equilibrio que necesitas.
         </p>
@@ -28,7 +28,13 @@ export default function SpaAndWellnessPage() {
 
       {/* Video Section */}
       <section className="relative w-full h-96 rounded-lg shadow-lg overflow-hidden">
-        <video className="w-full h-full object-cover" autoPlay loop muted>
+        <video
+          className="absolute inset-0 w-full h-full object-cover"
+          autoPlay
+          loop
+          muted
+          playsInline
+        >
           <source src="/video/spa1.mp4" type="video/mp4" />
           Tu navegador no soporta la reproducción de videos.
         </video>
@@ -42,11 +48,16 @@ export default function SpaAndWellnessPage() {
       {/* Gallery Section */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         {spaImages.map((image, index) => (
-          <div key={index} className="relative w-full h-64 rounded-lg shadow-lg overflow-hidden">
+          <div
+            key={index}
+            className="relative w-full h-64 rounded-lg shadow-lg overflow-hidden"
+            aria-label={`Imagen del Spa: ${image.alt}`}
+          >
             <Image
               src={image.src}
               alt={image.alt}
               fill
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               priority={index === 0} // Prioriza la primera imagen
               className="object-cover"
             />

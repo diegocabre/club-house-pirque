@@ -47,12 +47,14 @@ export default function ContactPage() {
 
   return (
     <div
-      className="flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-cover bg-center mt-16"
-      style={{ backgroundImage: "url('/img/logo.png')" }}
+      className="flex flex-col items-center justify-center min-h-screen px-4 py-8 bg-cover bg-center"
+      style={{ backgroundImage: "url('/img/logo.png')", paddingTop: "5rem" }}
     >
-      <div className="bg-white bg-opacity-90 rounded-lg shadow-lg p-6 max-w-3xl w-full">
-        <h1 className="text-4xl font-bold text-primary mb-6 text-center">Contacto</h1>
-        <p className="text-lg text-gray-700 text-center mb-8">
+      <div className="bg-white bg-opacity-90 rounded-lg shadow-lg p-6 w-full max-w-md sm:max-w-lg lg:max-w-3xl">
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary mb-6 text-center">
+          Contacto
+        </h1>
+        <p className="text-sm sm:text-base lg:text-lg text-gray-700 text-center mb-8">
           Si tienes alguna pregunta o deseas más información, no dudes en contactarnos. Estamos aquí para ayudarte.
         </p>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -66,7 +68,7 @@ export default function ContactPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm sm:text-base"
             />
           </div>
           <div>
@@ -79,7 +81,7 @@ export default function ContactPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm sm:text-base"
             />
           </div>
           <div>
@@ -92,7 +94,7 @@ export default function ContactPage() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               required
-              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm sm:text-base"
             />
           </div>
           <div>
@@ -104,7 +106,7 @@ export default function ContactPage() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               required
-              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
+              className="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary text-sm sm:text-base"
               rows={4}
             />
           </div>
@@ -112,13 +114,13 @@ export default function ContactPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full px-4 py-2 bg-primary text-white font-medium rounded-md shadow-md hover:bg-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+              className="w-full px-4 py-2 bg-primary text-white font-medium rounded-md shadow-md hover:bg-secondary hover:text-primary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
             >
               {loading ? "Enviando..." : "Enviar"}
             </button>
           </div>
-          {success && <p className="text-green-500 text-center">Mensaje enviado con éxito.</p>}
-          {error && <p className="text-red-500 text-center">{error}</p>}
+          {success && <p className="text-green-500 text-center text-sm sm:text-base">Mensaje enviado con éxito.</p>}
+          {error && <p className="text-red-500 text-center text-sm sm:text-base">{error}</p>}
         </form>
       </div>
     </div>
