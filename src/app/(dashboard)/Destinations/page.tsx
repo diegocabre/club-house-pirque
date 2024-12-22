@@ -1,53 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 interface ImageData {
   src: string;
   alt: string;
   caption: string;
-  category: string;
 }
 
+// Imágenes locales organizadas por categoría
+const destinationImages: ImageData[] = [
+  { src: "/img/viñedos.jpg", alt: "Viñedos", caption: "Distintos Viñedos en la Región" },
+  { src: "/img/templo.jpg", alt: "Templo", caption: "Paz y Tranquilidad en el Templo Bahá'í" },
+  { src: "/img/ClarilloRiver.jpg", alt: "Clarillo River", caption: "Clarillo River National Reserve" },
+];
+
 export default function DestinationsPage() {
-  const [images, setImages] = useState<ImageData[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchImages = async () => {
-      try {
-        const response = await fetch("/api/images");
-
-        if (!response.ok) {
-          throw new Error(`Error al cargar las imágenes: ${response.statusText}`);
-        }
-
-        const data = await response.json();
-
-        // Filtrar imágenes con la categoría "destinations"
-        const destinationImages = data.filter((image: ImageData) => image.category === "destinations");
-        setImages(destinationImages);
-        setLoading(false);
-      } catch (error) {
-        console.error("Error al cargar las imágenes:", error);
-        setError("No se pudieron cargar las imágenes. Intenta nuevamente.");
-        setLoading(false);
-      }
-    };
-
-    fetchImages();
-  }, []);
-
-  if (loading) {
-    return <div className="text-center text-gray-500">Cargando imágenes...</div>;
-  }
-
-  if (error) {
-    return <div className="text-center text-red-500">{error}</div>;
-  }
-
   return (
     <div className="flex flex-col mx-auto px-4 py-8 space-y-16 max-w-7xl mt-16">
       <section className="text-center">
@@ -58,13 +26,15 @@ export default function DestinationsPage() {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {images.map((image, index) => (
+        {destinationImages.map((image, index) => (
           <div key={index} className="relative w-full h-64 rounded-lg shadow-lg overflow-hidden">
             <Image
               src={image.src}
               alt={image.alt}
               fill
-              priority
+              priority={index === 0} // Prioriza la primera imagen
+              placeholder="blur"
+              blurDataURL="/img/placeholder.jpg" // Imagen borrosa para carga inicial
               className="object-cover"
             />
             <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 p-4 text-white">

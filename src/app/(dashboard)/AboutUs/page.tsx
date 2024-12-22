@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 
 // Define la interfaz para las imágenes
 interface ImageData {
@@ -10,53 +9,32 @@ interface ImageData {
   category: string;
 }
 
+// Datos de las imágenes directamente desde `public`
+const imageData: ImageData[] = [
+  { src: "/img/terraza.jpg", alt: "Terraza", category: "about-us" },
+  { src: "/img/terraza2.jpg", alt: "Terraza 2", category: "about-us" },
+  { src: "/img/ClubHouse10.jpg", alt: "Club House 10", category: "about-us2" },
+  { src: "/img/reception.jpg", alt: "Recepción", category: "about-us2" },
+];
+
+// Filtrar imágenes por categoría
+const filterImagesByCategory = (category: string): ImageData[] => {
+  return imageData.filter((image) => image.category === category);
+};
+
 export default function AboutUsPage() {
-  const [images, setImages] = useState<{ aboutUs: ImageData[]; aboutUs2: ImageData[] }>({
-    aboutUs: [],
-    aboutUs2: [],
-  });
-  const [loading, setLoading] = useState(true); // Estado de carga
-  const [error, setError] = useState<string | null>(null); // Estado de error
+  const aboutUsImages = filterImagesByCategory("about-us");
+  const aboutUs2Images = filterImagesByCategory("about-us2");
 
-  useEffect(() => {
-    const fetchImages = async () => {
-      try {
-        const response = await fetch("/api/images");
-
-        if (!response.ok) {
-          throw new Error(`Error al cargar las imágenes: ${response.statusText}`);
-        }
-
-        const data = await response.json();
-
-        // Filtrar imágenes por categoría
-        const filteredImages = {
-          aboutUs: data.filter((image: ImageData) => image.category === "about-us"),
-          aboutUs2: data.filter((image: ImageData) => image.category === "about-us2"),
-        };
-
-        // Asignar imágenes filtradas a los estados correspondientes
-        setImages(filteredImages);
-        setLoading(false); // Finaliza la carga
-      } catch (err) {
-        console.error("Error al cargar las imágenes:", err);
-        setError("Error al cargar las imágenes.");
-        setLoading(false); // Finaliza la carga
-      }
-    };
-
-    fetchImages();
-  }, []);
-
-  if (loading) {
-    return <div className="text-center text-gray-500">Cargando imágenes...</div>;
-  }
-
-  if (error) {
-    return <div className="text-center text-red-500">{error}</div>;
-  }
-
-  const ImageSection = ({ images, title, description }: { images: ImageData[]; title: string; description: string }) => (
+  const ImageSection = ({
+    images,
+    title,
+    description,
+  }: {
+    images: ImageData[];
+    title: string;
+    description: string;
+  }) => (
     <section className="flex flex-col sm:flex-row items-center sm:items-start gap-8">
       <div className="sm:w-1/2 space-y-4 text-primary px-4">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold">{title}</h2>
@@ -107,14 +85,14 @@ export default function AboutUsPage() {
 
       {/* Storytelling Section: about-us */}
       <ImageSection
-        images={images.aboutUs}
+        images={aboutUsImages}
         title="Nuestra Historia"
         description="Club House Pirque es mucho más que un hotel: es un hogar lejos de casa. Con solo 12 habitaciones, hemos creado un espacio íntimo donde el servicio personalizado y el ambiente familiar son nuestra prioridad. En el corazón de Pirque, rodeados de naturaleza y tranquilidad, nuestra misión es que cada huésped se sienta como en casa mientras disfruta de momentos inolvidables junto a sus seres queridos."
       />
 
       {/* Storytelling Section: about-us2 */}
       <ImageSection
-        images={images.aboutUs2}
+        images={aboutUs2Images}
         title=""
         description="Este sueño comenzó en 2023, cuando Walter Alvear Prelle, Ingeniero Comercial con una exitosa trayectoria en negocios, finanzas y el mundo corporativo, decidió dar un giro en su vida profesional. Inspirado por el deseo de crear un proyecto familiar, Walter fundó Club House Pirque con el objetivo de ofrecer un espacio cálido e integral, donde cada visitante pueda desconectarse del estrés cotidiano y reconectarse con lo esencial: la naturaleza, la tranquilidad y el valor de compartir en familia."
       />

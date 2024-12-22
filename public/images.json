@@ -1,30 +1,30 @@
 [
     {
-        "src": "/img/ClubHouse.jpg",
+        "src": "/img/ClubHouse.JPG",
         "alt": "Club House",
         "caption": "El Encanto de lo Familiar en el Corazón de la Naturaleza",
         "category": "carousel"
     },
     {
-        "src": "/img/ClubHouse1.jpg",
+        "src": "/img/ClubHouse1.JPG",
         "alt": "Club House 1",
         "caption": "Disfruta de una estancia única rodeada de naturaleza",
         "category": "carousel"
     },
     {
-        "src": "/img/ClubHouse2.jpg",
+        "src": "/img/ClubHouse2.JPG",
         "alt": "Club House 2",
         "caption": "Un lugar perfecto para desconectar y relajarse",
         "category": "carousel"
     },
     {
-        "src": "/img/ClubHouse3.jpg",
+        "src": "/img/ClubHouse3.JPG",
         "alt": "Club House 3",
         "caption": "Aventura y tranquilidad en un solo lugar",
         "category": "carousel"
     },
     {
-        "src": "/img/ClubHouse4.jpg",
+        "src": "/img/ClubHouse4.JPG",
         "alt": "Club House 4",
         "caption": "Ideal para compartir con familia y amigos",
         "category": "carousel"
@@ -39,12 +39,6 @@
         "src": "/img/ClubHouse6.jpg",
         "alt": "Club House 6",
         "caption": "Un lugar perfecto para desconectar y relajarse",
-        "category": "carousel"
-    },
-    {
-        "src": "/img/ClubHouse8.jpg",
-        "alt": "Club House 8",
-        "caption": "Ideal para compartir con familia y amigos",
         "category": "carousel"
     },
     {
