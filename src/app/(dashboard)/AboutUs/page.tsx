@@ -38,9 +38,8 @@ export default function AboutUsPage() {
     reverse?: boolean;
   }) => (
     <section
-      className={`flex flex-col ${
-        reverse ? "sm:flex-row-reverse" : "sm:flex-row"
-      } items-center sm:items-start gap-8`}
+      className={`flex flex-col ${reverse ? "sm:flex-row-reverse" : "sm:flex-row"
+        } items-center sm:items-start gap-8`}
     >
       <div className="sm:w-1/2 space-y-4 text-primary px-4">
         <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold">{title}</h2>
