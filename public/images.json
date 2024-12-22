@@ -94,5 +94,23 @@
         "alt": "Clarillo River National Reserve",
         "caption": "Clarillo River National Reserve ",
         "category": "destinations"
+    },
+    {
+        "src": "/img/spa.jpg",
+        "alt": "spa",
+        "caption": "Un masaje relajante en un entorno sereno",
+        "category": "spa"
+    },
+    {
+        "src": "/img/spa1.jpg",
+        "alt": "spa2",
+        "caption": "Sesiones de meditación o yoga",
+        "category": "spa"
+    },
+    {
+        "src": "/img/spa2.jpg",
+        "alt": "spa3",
+        "caption": "Velas y aceites esenciales",
+        "category": "spa"
     }
 ]
