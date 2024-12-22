@@ -40,6 +40,7 @@ export const Carousels = () => {
               fill
               priority={index === 0}
               className="object-cover"
+              unoptimized
             />
             <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 p-4 text-white">
               <h3 className="text-lg sm:text-xl lg:text-2xl font-semibold text-center">
