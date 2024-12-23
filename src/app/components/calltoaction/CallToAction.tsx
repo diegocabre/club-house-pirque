@@ -44,5 +44,3 @@ export const CallToAction = ({ title, buttonText, buttonHref }: CallToActionProp
         </section>
     );
 };
-
-
