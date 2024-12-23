@@ -2,7 +2,7 @@ import Link from "next/link";
 
 interface ReservaProps {
     text: string;
-    href: string;
+    href: "";
     className?: string;
 }
 

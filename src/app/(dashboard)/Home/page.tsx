@@ -1,9 +1,15 @@
+"use client";
 import { Carousels } from "@/app/components/carousel/Carousel";
 import Image from "next/image";
-import { EventMap } from "@/app/components";
+import dynamic from "next/dynamic";
+
+const EventMap = dynamic(() => import("@/app/components/map/EventMap"), {
+  ssr: false,
+});
 
 
 export default function HomePage() {
+
   return (
     <div className="flex flex-col">
       {/* Header */}
@@ -83,11 +89,12 @@ export default function HomePage() {
                 Descubre un refugio íntimo en Pirque. Contamos con 12 habitaciones diseñadas para ofrecerte calidez,
                 comodidad y una experiencia única en contacto con la naturaleza.
               </h2>
-              <EventMap
-                position={[-33.64214897453549, -70.59122690000001]}
+              <div
                 aria-label="Ubicación del hotel"
                 className="w-full h-80 sm:h-96 md:h-96 lg:h-96"
-              />
+              >
+                <EventMap />
+              </div>
             </div>
           </article>
         </section>

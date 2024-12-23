@@ -1,10 +1,10 @@
 "use client";
 
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import { LatLngExpression, Icon } from "leaflet";
+import "leaflet/dist/leaflet.css"; // Importa los estilos de Leaflet
+import { Icon, LatLngTuple } from "leaflet"; // Importa el tipo LatLngTuple y Icon
 
-// Configurar el icono del marcador
+// Define un icono personalizado
 const customIcon = new Icon({
     iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
     iconSize: [25, 41],
@@ -14,25 +14,27 @@ const customIcon = new Icon({
     shadowSize: [41, 41],
 });
 
-interface EventMapProps {
-    position: LatLngExpression;
-    className?: string;
-}
+export default function EventMap() {
+    const hotelPosition: LatLngTuple = [-33.64214897453549, -70.59122690000001]; // Coordenadas del hotel
 
-export const EventMap = ({ position }: EventMapProps) => {
     return (
         <MapContainer
-            style={{ height: "400px", width: "100%" }}
-            center={position}
+            center={hotelPosition}
             zoom={13}
+            scrollWheelZoom={false}
+            style={{ height: "400px", width: "100%" }}
         >
             <TileLayer
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
-            <Marker position={position} icon={customIcon}>
-                <Popup>Hotel Club House Pirque</Popup>
+            <Marker position={hotelPosition} icon={customIcon}>
+                <Popup>
+                    <strong>Hotel Club House Pirque</strong>
+                    <br />
+                    Dirección: Virginia Subercaseaux 1710, Pirque, Chile.
+                </Popup>
             </Marker>
         </MapContainer>
     );
-};
+}
