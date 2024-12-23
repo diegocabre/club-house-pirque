@@ -17,7 +17,7 @@ const spaImages: ImageData[] = [
 
 export default function SpaAndWellnessPage() {
   return (
-    <div className="flex flex-col mx-auto px-4 pt-20 space-y-12 max-w-7xl h-auto">
+    <div className="flex flex-col mx-auto px-4 pt-20 space-y-12 max-w-7xl h-auto mb-10">
       {/* Header Section */}
       <section className="text-center mt-4">
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-6 mt-10">Spa & Wellness</h1>

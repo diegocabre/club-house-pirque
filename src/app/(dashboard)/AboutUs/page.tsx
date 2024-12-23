@@ -71,7 +71,7 @@ export default function AboutUsPage() {
   );
 
   return (
-    <div className="flex flex-col mx-auto px-4 space-y-12 max-w-7xl pt-16">
+    <div className="flex flex-col mx-auto px-4 space-y-12 max-w-7xl pt-16 mb-10">
       {/* Hero Section */}
       <section className="relative w-full h-[50vh] sm:h-[70vh] flex items-center justify-center text-center text-white">
         <div className="absolute inset-0">

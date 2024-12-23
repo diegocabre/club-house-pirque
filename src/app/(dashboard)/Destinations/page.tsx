@@ -17,7 +17,7 @@ const destinationImages: ImageData[] = [
 
 export default function DestinationsPage() {
   return (
-    <div className="flex flex-col mx-auto px-4 pt-20 space-y-8 max-w-7xl h-auto">
+    <div className="flex flex-col mx-auto px-4 pt-20 space-y-8 max-w-7xl h-auto mb-10">
       {/* Título de la página */}
       <section className="text-center mt-4">
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary mb-4">Destinos</h1>
