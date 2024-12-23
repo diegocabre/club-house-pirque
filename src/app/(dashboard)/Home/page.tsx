@@ -8,7 +8,7 @@ export default function HomePage() {
       <header className="flex flex-row items-center justify-between p-4 sm:p-6">
         {/* Logo izquierdo */}
         <aside
-          className="w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
+          className="sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
           aria-label="Logo izquierdo"
         >
           <Image
@@ -28,7 +28,7 @@ export default function HomePage() {
 
         {/* Logo derecho */}
         <aside
-          className="w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
+          className="sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
           aria-label="Logo derecho"
         >
           <Image
