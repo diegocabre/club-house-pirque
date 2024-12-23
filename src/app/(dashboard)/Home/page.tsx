@@ -5,10 +5,10 @@ export default function HomePage() {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <header className="flex flex-row items-center justify-between p-4 sm:p-6">
+      <header className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] gap-4 items-center p-4 sm:p-6">
         {/* Logo izquierdo */}
         <aside
-          className="sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
+          className="w-20 h-20 sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[300px] lg:h-[300px] mx-auto flex-shrink-0 relative"
           aria-label="Logo izquierdo"
         >
           <Image
@@ -17,18 +17,17 @@ export default function HomePage() {
             fill
             className="rounded-full shadow-lg object-cover aspect-square"
           />
-          {/* Efecto brillante automático */}
           <div className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white to-transparent animate-shine"></div>
         </aside>
 
         {/* Carrusel en el centro */}
-        <div className="flex-1 mx-auto max-w-[90%] sm:max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg">
+        <div className="w-full max-w-[90%] sm:max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg mx-auto">
           <Carousels aria-label="Imágenes destacadas del hotel" />
         </div>
 
         {/* Logo derecho */}
         <aside
-          className="sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
+          className="w-20 h-20 sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[300px] lg:h-[300px] mx-auto flex-shrink-0 relative"
           aria-label="Logo derecho"
         >
           <Image
@@ -37,7 +36,6 @@ export default function HomePage() {
             fill
             className="rounded-full shadow-lg object-cover aspect-square"
           />
-          {/* Efecto brillante automático */}
           <div className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white to-transparent animate-shine"></div>
         </aside>
       </header>
