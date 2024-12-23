@@ -8,7 +8,7 @@ export default function HomePage() {
       <header className="flex flex-row items-center justify-between p-4 sm:p-6">
         {/* Logo izquierdo */}
         <aside
-          className="w-24 h-24 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
+          className="w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
           aria-label="Logo izquierdo"
         >
           <Image
@@ -22,13 +22,13 @@ export default function HomePage() {
         </aside>
 
         {/* Carrusel en el centro */}
-        <div className="flex-1 mx-auto max-w-screen-sm sm:max-w-screen-md lg:max-w-screen-lg">
+        <div className="flex-1 mx-auto max-w-[90%] sm:max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg">
           <Carousels aria-label="Imágenes destacadas del hotel" />
         </div>
 
         {/* Logo derecho */}
         <aside
-          className="w-24 h-24 sm:w-36 sm:h-36 md:w-48 md:h-48 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
+          className="w-20 h-20 sm:w-32 sm:h-32 md:w-40 md:h-40 lg:w-[500px] lg:h-[500px] flex-shrink-0 relative"
           aria-label="Logo derecho"
         >
           <Image
