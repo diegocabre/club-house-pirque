@@ -28,7 +28,7 @@ export default function RootLayout({
       >
         {/* Mobile-first: El padding-top escala según el tamaño de pantalla */}
         <NavBar />
-        <main className="flex flex-col">
+        <main className="flex flex-col flex-grow">
           {children}
         </main>
         <CallToAction
