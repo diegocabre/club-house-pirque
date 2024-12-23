@@ -58,7 +58,7 @@ export default function AboutUsPage() {
                 alt={image.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                priority={index === 0} // Solo la primera imagen tiene prioridad
+                priority={index === 0}
                 className="object-cover hover:scale-105 transition-transform duration-300"
               />
             </div>
@@ -79,12 +79,12 @@ export default function AboutUsPage() {
             src="/img/logo2.png"
             alt="About Us"
             fill
-            sizes="100vw"
             priority
-            className="object-cover opacity-50"
+            style={{ objectFit: "cover", objectPosition: "center" }}
+            className="opacity-50"
           />
         </div>
-        <div className="relative z-10 px-6 sm:px-12 bg-black bg-opacity-60 rounded-lg py-6 sm:py-10 shadow-lg">
+        <div className="relative z-10 px-6 sm:px-12 bg-black bg-opacity-30 text-white text-center font-bold rounded-lg py-6 sm:py-10 shadow-lg">
           <h2 className="mt-4 text-lg sm:text-2xl md:text-4xl drop-shadow-md">
             Club House Pirque es mucho más que un hotel: es un hogar lejos de casa.
           </h2>
@@ -103,7 +103,7 @@ export default function AboutUsPage() {
         images={aboutUs2Images}
         title="El Sueño Familiar"
         description="Este sueño comenzó en 2023, cuando Walter Alvear Prelle, Ingeniero Comercial con una exitosa trayectoria en negocios, finanzas y el mundo corporativo, decidió dar un giro en su vida profesional. Inspirado por el deseo de crear un proyecto familiar, Walter fundó Club House Pirque con el objetivo de ofrecer un espacio cálido e integral, donde cada visitante pueda desconectarse del estrés cotidiano y reconectarse con lo esencial: la naturaleza, la tranquilidad y el valor de compartir en familia."
-        reverse // Pasa `reverse` para invertir el orden
+        reverse
       />
     </div>
   );
