@@ -20,11 +20,12 @@ export default function DestinationsPage() {
     <div className="flex flex-col mx-auto px-4 pt-20 space-y-8 max-w-7xl h-auto mb-10">
       {/* Título de la página */}
       <section className="text-center mt-4">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary mb-4">Destinos</h1>
-        <p className="text-sm sm:text-base lg:text-lg text-gray-700 leading-relaxed">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-6 mt-10">Destinos</h1>
+        <p className="text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed">
           Ubicado en el mágico entorno de Pirque, Club House Pirque te invita a explorar lo mejor que esta región tiene para ofrecer. Desde viñedos de renombre mundial hasta caminatas por senderos naturales, nuestro entorno es perfecto para quienes buscan un equilibrio entre aventura y tranquilidad.
         </p>
       </section>
+
 
       {/* Sección de imágenes */}
       <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

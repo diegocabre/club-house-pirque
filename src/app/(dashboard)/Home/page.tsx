@@ -39,9 +39,7 @@ export default function HomePage() {
           >
             <div className="text-center px-4">
               <h2 className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold leading-relaxed text-primary drop-shadow-md animate-fade-in">
-                Descubre un refugio íntimo en Pirque, con solo 12 habitaciones diseñadas
-                para ofrecerte calidez, comodidad y una experiencia única en contacto
-                con la naturaleza.
+                Descubre un refugio íntimo en Pirque. Contamos con 12 habitaciones diseñadas para ofrecerte calidez, comodidad y una experiencia única en contacto con la naturaleza.
               </h2>
             </div>
           </div>

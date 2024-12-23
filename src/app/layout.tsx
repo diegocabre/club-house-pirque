@@ -27,16 +27,17 @@ export default function RootLayout({
         className={`${poppins.variable} antialiased pt-16 md:pt-20 lg:pt-24`}
       >
         {/* Mobile-first: El padding-top escala según el tamaño de pantalla */}
-        <NavBar />
         <main className="flex flex-col flex-grow">
+          <NavBar />
           {children}
+          <CallToAction
+            title="Reserva tu estadía hoy y vive momentos inolvidables con quienes más quieres."
+            buttonText="Reserva ahora"
+            buttonHref="#"
+          />
+          <Footer />
         </main>
-        <CallToAction
-          title="Reserva tu estadía hoy y vive momentos inolvidables con quienes más quieres."
-          buttonText="Reserva ahora"
-          buttonHref="#"
-        />
-        <Footer />
+
       </body>
     </html>
   );

@@ -47,7 +47,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="relative w-full min-h-screen flex items-center justify-center px-4 py-8">
+    <main className="relative w-full min-h-screen flex items-center justify-center px-4 py-8">
       {/* Imagen de fondo */}
       <div className="absolute inset-0">
         <Image
@@ -65,13 +65,13 @@ export default function ContactPage() {
       </div>
 
       {/* Contenido */}
-      <div className="relative z-10 bg-white bg-opacity-90 rounded-lg shadow-lg p-6 w-full max-w-md sm:max-w-lg lg:max-w-3xl">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-primary mb-6 text-center">
+      <section className="relative z-10 bg-white bg-opacity-90 rounded-lg shadow-lg p-6 w-full max-w-md sm:max-w-lg lg:max-w-3xl">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-6 text-center">
           Contacto
         </h1>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="name" className="block text-base sm:text-lg lg:text-xl font-medium text-gray-700">
               Nombre
             </label>
             <input
@@ -84,7 +84,7 @@ export default function ContactPage() {
             />
           </div>
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="email" className="block text-base sm:text-lg lg:text-xl font-medium text-gray-700">
               Correo Electrónico
             </label>
             <input
@@ -97,7 +97,7 @@ export default function ContactPage() {
             />
           </div>
           <div>
-            <label htmlFor="subject" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="subject" className="block text-base sm:text-lg lg:text-xl font-medium text-gray-700">
               Asunto
             </label>
             <input
@@ -110,7 +110,7 @@ export default function ContactPage() {
             />
           </div>
           <div>
-            <label htmlFor="message" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="message" className="block text-base sm:text-lg lg:text-xl font-medium text-gray-700">
               Mensaje
             </label>
             <textarea
@@ -131,10 +131,10 @@ export default function ContactPage() {
               {loading ? "Enviando..." : "Enviar"}
             </button>
           </div>
-          {success && <p className="text-green-500">Mensaje enviado con éxito.</p>}
-          {error && <p className="text-red-500">{error}</p>}
+          {success && <p className="text-green-500 text-base sm:text-lg lg:text-xl">Mensaje enviado con éxito.</p>}
+          {error && <p className="text-red-500 text-base sm:text-lg lg:text-xl">{error}</p>}
         </form>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

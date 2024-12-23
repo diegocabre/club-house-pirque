@@ -22,7 +22,7 @@ export default function SpaAndWellnessPage() {
       <section className="text-center mt-4">
         <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-primary mb-6 mt-10">Spa & Wellness</h1>
         <p className="text-base sm:text-lg lg:text-xl text-gray-700 leading-relaxed">
-          Tu bienestar, nuestra prioridad. En Club House Pirque, creemos que el cuidado personal es esencial para una vida plena. Nuestro SPA & Wellness te ofrece un espacio diseñado para relajarte, desconectarte y recargar energías. Desde terapias relajantes hasta masajes revitalizantes, aquí encontrarás el equilibrio que necesitas.
+          Tu bienestar es nuestra prioridad. En Club House Pirque, creemos que el cuidado personal es esencial para una vida plena. Nuestro SPA & Wellness te ofrece un espacio diseñado para relajarte, desconectarte y recargar tus energías. ofrecemos terapias relajantes, masajes revitalizantes y distintas sesiones de meditación y yoga, para que puedas encontrar tu equilibrio interior.
         </p>
       </section>
 

@@ -1,6 +1,53 @@
 "use client";
 import Link from "next/link";
 import React, { useState } from "react";
+import Image from "next/image";
+import { FaInstagram } from "react-icons/fa";
+
+const ContactItem = ({
+  label,
+  link,
+  text,
+  external = false,
+}: {
+  label: string;
+  link: string;
+  text: string;
+  external?: boolean;
+}) => (
+  <li className="text-sm sm:text-base">
+    <span className="font-semibold">{label}:</span>{" "}
+    <a
+      href={link}
+      className="text-secondary underline hover:text-secondary-hover"
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {text}
+    </a>
+  </li>
+);
+
+const SocialIcon = ({
+  href,
+  ariaLabel,
+  icon,
+}: {
+  href: string;
+  ariaLabel: string;
+  icon: React.ReactNode;
+}) => (
+  <Link
+    href={href}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={ariaLabel}
+    className="relative group"
+  >
+    <div className="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-yellow-400 via-pink-500 to-purple-600 shadow-lg group-hover:ring-2 group-hover:ring-offset-2 group-hover:ring-white transition-all duration-300">
+      {icon}
+    </div>
+  </Link>
+);
 
 export const Footer = () => {
   const [formData, setFormData] = useState({ name: "", email: "" });
@@ -57,8 +104,21 @@ export const Footer = () => {
   return (
     <footer className="bg-primary text-white">
       {/* Suscripción al boletín */}
-      <div className="mx-auto px-6 py-20">
-        <div className="mx-auto max-w-lg text-center">
+      <section className="relative flex items-center justify-center text-white">
+        {/* Imagen de fondo */}
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/img/oferta.jpg"
+            alt="Oferta"
+            fill
+            priority
+            style={{ objectFit: "cover" }}
+            className="opacity-70"
+          />
+        </div>
+
+        {/* Contenido principal */}
+        <div className="relative mx-auto px-6 py-20 text-center">
           <h2 className="text-lg sm:text-2xl lg:text-3xl font-bold">
             ¿Quieres recibir nuestras últimas novedades y ofertas?
           </h2>
@@ -111,76 +171,52 @@ export const Footer = () => {
             </p>
           )}
         </div>
-      </div>
+      </section>
 
       {/* Información general */}
-      <div className="bg-primary text-white">
-        <div className="mx-auto px-6 py-16">
-          <div className="flex flex-wrap justify-between items-start lg:items-stretch gap-10">
-            {/* Acerca de */}
-            <div className="flex-1 min-h-[150px]"> {/* Altura mínima para mantener alineación */}
-              <h3 className="text-lg sm:text-xl font-semibold">Acerca de Club House Pirque</h3>
-              <p className="mt-6 text-sm sm:text-base text-gray-200">
-                Somos un refugio íntimo en el corazón de Pirque, rodeados de naturaleza y tranquilidad. Ofrecemos una experiencia única con 12 habitaciones diseñadas para tu comodidad.
-              </p>
-            </div>
+      <section className="mx-auto max-w-7xl px-6 py-16 grid grid-cols-1 lg:grid-cols-3 gap-10">
+        {/* Acerca de */}
+        <div className="flex flex-col items-start min-h-[150px]">
+          <h3 className="text-lg sm:text-xl font-semibold">Acerca de Club House Pirque</h3>
+          <p className="mt-6 text-sm sm:text-base text-gray-200 text-left">
+            Somos un refugio íntimo en el corazón de Pirque, rodeados de naturaleza y tranquilidad.
+            Ofrecemos una experiencia única con 12 habitaciones diseñadas para tu comodidad.
+          </p>
+        </div>
 
-            {/* Contacto */}
-            <div className="flex-1 min-h-[150px]">
-              <h3 className="text-lg sm:text-xl font-semibold">Contáctanos</h3>
-              <ul className="mt-6 space-y-4">
-                <li className="text-sm sm:text-base">
-                  <span className="font-semibold">Teléfono:</span> +56912345678
-                </li>
-                <li className="text-sm sm:text-base">
-                  <span className="font-semibold">Correo:</span> reservas@clubhousepirque.cl
-                </li>
-                <li className="text-sm sm:text-base">
-                  <span className="font-semibold">Dirección:</span> Camino a Pirque, Santiago, Chile
-                </li>
-              </ul>
-            </div>
+        {/* Contacto */}
+        <div className="flex flex-col items-start min-h-[150px]">
+          <h3 className="text-lg sm:text-xl font-semibold">Contáctanos</h3>
+          <ul className="mt-6 space-y-4">
+            <ContactItem label="Teléfono" link="tel:+56993216884" text="+56993216884" />
+            <ContactItem label="Correo" link="mailto:reservas@clubhousepirque.cl" text="reservas@clubhousepirque.cl" />
+            <ContactItem
+              label="Dirección"
+              link="https://www.google.com/maps/search/?api=1&query=Virginia+Subercaseaux+1710+Pirque,+Santiago,+Chile"
+              text="Virginia Subercaseaux 1710 Pirque, Santiago, Chile"
+              external
+            />
+          </ul>
+        </div>
 
-            {/* Redes sociales */}
-            <div className="flex-1 min-h-[150px] flex flex-col justify-start">
-              <h3 className="text-lg sm:text-xl font-semibold">Síguenos</h3>
-              <div className="mt-6 flex justify-center lg:justify-start space-x-6">
-                <Link
-                  href="https://www.instagram.com/clubhousepirque/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="transition-transform hover:scale-110"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="40"
-                    height="40"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" />
-                    <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
-                    <path d="M16.5 7.5v.01" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
+        {/* Redes sociales */}
+        <div className="flex flex-col items-start min-h-[150px]">
+          <h3 className="text-lg sm:text-xl font-semibold">Síguenos</h3>
+          <div className="mt-6 flex justify-start space-x-6">
+            <SocialIcon
+              href="https://www.instagram.com/clubhousepirque/"
+              ariaLabel="Instagram"
+              icon={<FaInstagram size={28} className="text-white" />}
+            />
           </div>
         </div>
-      </div>
-
+      </section>
       {/* Derechos reservados */}
-      <div className="bg-primary text-white mt-16 border-t border-gray-100 pt-8 text-center">
+      <section className="bg-primary text-white mt-16 border-t border-gray-100 pt-8 text-center">
         <p className="text-sm sm:text-base text-gray-200">
           © {new Date().getFullYear()} Club House Pirque. Todos los derechos reservados.
         </p>
-      </div>
-    </footer>
+      </section>
+    </footer >
   );
 };

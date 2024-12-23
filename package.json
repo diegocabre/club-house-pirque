@@ -12,9 +12,11 @@
   },
   "dependencies": {
     "@prisma/client": "^6.1.0",
+    "@radix-ui/react-slot": "^1.1.1",
     "autoprefixer": "^10.4.20",
-    "clsx": "^2.1.1",
+    "class-variance-authority": "^0.7.1",
     "dotenv": "^16.4.7",
+    "lucide-react": "^0.469.0",
     "mailersend": "^2.3.0",
     "next": "^15.1.1",
     "postcss": "^8.4.49",
@@ -23,7 +25,8 @@
     "react-icons": "^5.4.0",
     "swiper": "^11.1.15",
     "tailwind-animation-delay": "^1.0.0",
-    "tailwind-merge": "^2.5.5"
+    "tailwind-merge": "^2.5.5",
+    "tailwindcss-animate": "^1.0.7"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
