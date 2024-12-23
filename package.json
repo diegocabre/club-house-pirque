@@ -16,6 +16,7 @@
     "autoprefixer": "^10.4.20",
     "class-variance-authority": "^0.7.1",
     "dotenv": "^16.4.7",
+    "leaflet": "^1.9.4",
     "lucide-react": "^0.469.0",
     "mailersend": "^2.3.0",
     "next": "^15.1.1",
@@ -23,6 +24,7 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.4.0",
+    "react-leaflet": "^5.0.0",
     "swiper": "^11.1.15",
     "tailwind-animation-delay": "^1.0.0",
     "tailwind-merge": "^2.5.5",
@@ -30,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@types/leaflet": "^1.9.15",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

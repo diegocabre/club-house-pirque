@@ -1,5 +1,7 @@
 import { Carousels } from "@/app/components/carousel/Carousel";
 import Image from "next/image";
+import { EventMap } from "@/app/components";
+
 
 export default function HomePage() {
   return (
@@ -49,7 +51,7 @@ export default function HomePage() {
         >
           {/* Video */}
           <div
-            className="w-full md:w-1/2 h-60 sm:h-80 md:h-screen overflow-hidden relative bg-secondary bg-opacity-80"
+            className="w-full md:w-1/2 h-60 sm:h-70 md:h-screen overflow-hidden relative bg-secondary bg-opacity-80"
             data-aos="fade-right"
             data-aos-duration="1000"
             aria-label="Video sobre las habitaciones del hotel"
@@ -76,11 +78,16 @@ export default function HomePage() {
             <div className="text-center px-4">
               <h2
                 id="video-section-title"
-                className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold leading-relaxed text-primary drop-shadow-md"
+                className="text-lg sm:text-xl md:text-3xl lg:text-4xl font-bold leading-relaxed text-primary drop-shadow-md mb-5"
               >
                 Descubre un refugio íntimo en Pirque. Contamos con 12 habitaciones diseñadas para ofrecerte calidez,
                 comodidad y una experiencia única en contacto con la naturaleza.
               </h2>
+              <EventMap
+                position={[-33.64214897453549, -70.59122690000001]}
+                aria-label="Ubicación del hotel"
+                className="w-full h-80 sm:h-96 md:h-96 lg:h-96"
+              />
             </div>
           </article>
         </section>
