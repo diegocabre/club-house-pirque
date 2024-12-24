@@ -6,7 +6,7 @@ import Image from "next/image";
 export default function ContactPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState("Reserva"); // Valor predeterminado
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -33,7 +33,7 @@ export default function ContactPage() {
       setSuccess(true);
       setName("");
       setEmail("");
-      setSubject("");
+      setSubject("Reserva"); // Restablecer a la opción predeterminada
       setMessage("");
     } catch (err) {
       if (err instanceof Error) {
@@ -100,14 +100,17 @@ export default function ContactPage() {
             <label htmlFor="subject" className="block text-base sm:text-lg lg:text-xl font-medium text-gray-700">
               Asunto
             </label>
-            <input
-              type="text"
+            <select
               id="subject"
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               required
               className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary focus:border-primary sm:text-sm"
-            />
+            >
+              <option value="Reserva">Reserva</option>
+              <option value="Información">Información</option>
+              <option value="Otro">Otro</option>
+            </select>
           </div>
           <div>
             <label htmlFor="message" className="block text-base sm:text-lg lg:text-xl font-medium text-gray-700">
