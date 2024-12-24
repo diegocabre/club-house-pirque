@@ -27,42 +27,50 @@ export async function POST(req: Request) {
       );
     }
 
+    // Validar y asegurar que el asunto sea válido
+    const validSubjects = ["Reserva", "Información", "Otro"];
+    const finalSubject = validSubjects.includes(subject) ? subject : "Otro";
+
     // Configurar remitente y destinatarios
     const sender = new Sender("reservas@clubhousepirque.cl", "Club House Pirque");
 
     // Primer correo: Para el administrador
     const adminEmailParams = new EmailParams()
-      .setFrom(sender) // Remitente
-      .setTo([new Recipient("reservas@clubhousepirque.cl", "Administrador")]) // Administrador
+      .setFrom(sender)
+      .setTo([new Recipient("reservas@clubhousepirque.cl", "Administrador")])
       .setSubject(`Nuevo mensaje de: ${name}`)
       .setHtml(`
         <p><strong>Nombre:</strong> ${name}</p>
         <p><strong>Correo Electrónico:</strong> ${email}</p>
-        <p><strong>Asunto:</strong> ${subject}</p>
+        <p><strong>Asunto:</strong> ${finalSubject}</p>
         <p><strong>Mensaje:</strong></p>
         <p>${message}</p>
       `);
 
     // Segundo correo: Confirmación al usuario
     const userEmailParams = new EmailParams()
-      .setFrom(sender) // Remitente
-      .setTo([new Recipient(email, name)]) // Usuario que llenó el formulario
+      .setFrom(sender)
+      .setTo([new Recipient(email, name)])
       .setSubject("Confirmación: Hemos recibido tu mensaje")
       .setHtml(`
         <p>Hola ${name},</p>
         <p>Gracias por contactarte con <strong>Club House Pirque</strong>. Hemos recibido tu mensaje y nos pondremos en contacto contigo lo antes posible.</p>
         <p><strong>Detalles de tu mensaje:</strong></p>
-        <p><strong>Asunto:</strong> ${subject}</p>
+        <p><strong>Asunto:</strong> ${finalSubject}</p>
         <p><strong>Mensaje:</strong> ${message}</p>
         <p>Saludos,</p>
         <p><strong>Club House Pirque</strong></p>
       `);
 
-    // Enviar ambos correos
-    await Promise.all([
-      mailersend.email.send(adminEmailParams),
-      mailersend.email.send(userEmailParams),
-    ]);
+    // Enviar correo al administrador
+    console.log("Enviando correo al administrador:", adminEmailParams);
+    const adminResponse = await mailersend.email.send(adminEmailParams);
+    console.log("Respuesta del correo al administrador:", adminResponse);
+
+    // Enviar correo al usuario
+    console.log("Enviando correo al usuario:", userEmailParams);
+    const userResponse = await mailersend.email.send(userEmailParams);
+    console.log("Respuesta del correo al usuario:", userResponse);
 
     // Responder con éxito
     return NextResponse.json(
@@ -77,3 +85,4 @@ export async function POST(req: Request) {
     );
   }
 }
+

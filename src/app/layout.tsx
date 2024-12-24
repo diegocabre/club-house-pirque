@@ -33,7 +33,7 @@ export default function RootLayout({
           <CallToAction
             title="Reserva tu estadía hoy y vive momentos inolvidables con quienes más quieres."
             buttonText="Reserva ahora"
-            buttonHref="#"
+            buttonHref="/Contact"
           />
           <Footer />
         </main>
