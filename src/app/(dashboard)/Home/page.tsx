@@ -1,54 +1,21 @@
 "use client";
+
 import { Carousels } from "@/app/components/carousel/Carousel";
-import Image from "next/image";
 import dynamic from "next/dynamic";
 
 const EventMap = dynamic(() => import("@/app/components/map/EventMap"), {
   ssr: false,
 });
 
-
 export default function HomePage() {
-
   return (
     <div className="flex flex-col">
-      {/* Header */}
-      <header className="grid grid-cols-1 sm:grid-cols-[auto_1fr_auto] gap-4 items-center p-4 sm:p-6">
-        {/* Logo izquierdo */}
-        <aside
-          className="w-20 h-20 sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[300px] lg:h-[300px] mx-auto flex-shrink-0 relative"
-          aria-label="Logo izquierdo"
-        >
-          <Image
-            src="/img/logo2.png"
-            alt="Logo de Club House Pirque"
-            fill
-            className="rounded-full shadow-lg object-cover aspect-square"
-          />
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white to-transparent animate-shine"></div>
-        </aside>
+      {/* Carrusel de pantalla completa */}
+      <section className="w-full h-screen">
+        <Carousels />
+      </section>
 
-        {/* Carrusel en el centro */}
-        <div className="w-full max-w-[90%] sm:max-w-screen-sm md:max-w-screen-md lg:max-w-screen-lg mx-auto">
-          <Carousels aria-label="Imágenes destacadas del hotel" />
-        </div>
-
-        {/* Logo derecho */}
-        <aside
-          className="w-20 h-20 sm:w-20 sm:h-20 md:w-40 md:h-40 lg:w-[300px] lg:h-[300px] mx-auto flex-shrink-0 relative"
-          aria-label="Logo derecho"
-        >
-          <Image
-            src="/img/logo2.png"
-            alt="Logo de Club House Pirque"
-            fill
-            className="rounded-full shadow-lg object-cover aspect-square"
-          />
-          <div className="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white to-transparent animate-shine"></div>
-        </aside>
-      </header>
-
-      {/* Main Content */}
+      {/* Contenido principal */}
       <main className="flex flex-col items-center justify-center space-y-12">
         {/* Video Section */}
         <section

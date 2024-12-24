@@ -1,8 +1,9 @@
 "use client";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Pagination } from "swiper/modules"; // Importamos Pagination para controles
+import { Autoplay, Pagination } from "swiper/modules";
 import "swiper/css";
-import "swiper/css/pagination"; // CSS necesario para controles de paginación
+import "swiper/css/pagination";
 import Image from "next/image";
 
 const carouselImages = [
@@ -18,15 +19,15 @@ const carouselImages = [
 
 export const Carousels = () => {
   return (
-    <div className="w-full max-w-4xl mx-auto h-[40vh] sm:h-[50vh] md:h-[60vh] lg:h-[70vh] relative overflow-hidden">
+    <div className="w-full h-screen relative overflow-hidden">
       <Swiper
-        modules={[Autoplay, Pagination]} // Habilitamos controles
+        modules={[Autoplay, Pagination]}
         loop={carouselImages.length > 1}
         autoplay={{
           delay: 5000,
           disableOnInteraction: false,
         }}
-        pagination={{ clickable: true }} // Controles de paginación
+        pagination={{ clickable: true }}
         spaceBetween={0}
         slidesPerView={1}
         className="h-full w-full"
@@ -36,10 +37,10 @@ export const Carousels = () => {
             <Image
               src={image.src}
               alt={image.alt}
-              fill // Para asegurarnos de que la imagen ocupa todo el slide
-              style={{ objectFit: "cover" }} // Mantener proporciones
-              quality={100} // Alta calidad de imagen
-              priority={index === 0} // Cargar la primera imagen con prioridad
+              fill
+              style={{ objectFit: "cover" }}
+              quality={100}
+              priority={index === 0}
             />
             <div className="absolute bottom-0 left-0 w-full bg-black bg-opacity-50 p-4 text-white text-center">
               <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold">{image.caption}</h3>
