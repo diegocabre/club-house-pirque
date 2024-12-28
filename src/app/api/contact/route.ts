@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     // Configurar remitente y destinatarios
     const sender = new Sender("reservas@clubhousepirque.cl", "Club House Pirque");
 
-    // Primer correo: Para el administrador
+    // Configuración de los correos
     const adminEmailParams = new EmailParams()
       .setFrom(sender)
       .setTo([new Recipient("reservas@clubhousepirque.cl", "Administrador")])
@@ -47,7 +47,6 @@ export async function POST(req: Request) {
         <p>${message}</p>
       `);
 
-    // Segundo correo: Confirmación al usuario
     const userEmailParams = new EmailParams()
       .setFrom(sender)
       .setTo([new Recipient(email, name)])
@@ -62,14 +61,14 @@ export async function POST(req: Request) {
         <p><strong>Club House Pirque</strong></p>
       `);
 
-    // Enviar correo al administrador
-    console.log("Enviando correo al administrador:", adminEmailParams);
-    const adminResponse = await mailersend.email.send(adminEmailParams);
-    console.log("Respuesta del correo al administrador:", adminResponse);
+    // Enviar los correos de forma concurrente
+    const [adminResponse, userResponse] = await Promise.all([
+      mailersend.email.send(adminEmailParams),
+      mailersend.email.send(userEmailParams),
+    ]);
 
-    // Enviar correo al usuario
-    console.log("Enviando correo al usuario:", userEmailParams);
-    const userResponse = await mailersend.email.send(userEmailParams);
+    // Verificar las respuestas
+    console.log("Respuesta del correo al administrador:", adminResponse);
     console.log("Respuesta del correo al usuario:", userResponse);
 
     // Responder con éxito
@@ -85,4 +84,5 @@ export async function POST(req: Request) {
     );
   }
 }
+
 
