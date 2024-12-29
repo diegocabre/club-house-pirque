@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { MailerSend, EmailParams, Recipient, Sender } from "mailersend";
 
-// Instancia de MailerSend
 const apiKey = process.env.MAILERSEND_API_KEY;
 
 if (!apiKey) {
@@ -12,7 +11,6 @@ const mailersend = new MailerSend({
   apiKey,
 });
 
-// Manejo del método POST
 export async function POST(req: Request) {
   try {
     // Parsear el cuerpo de la solicitud
@@ -22,7 +20,7 @@ export async function POST(req: Request) {
     // Validar los campos requeridos
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
-        { error: "Todos los campos (name, email, subject, message) son obligatorios." },
+        { error: "Todos los campos son obligatorios." },
         { status: 400 }
       );
     }
@@ -67,9 +65,9 @@ export async function POST(req: Request) {
       mailersend.email.send(userEmailParams),
     ]);
 
-    // Verificar las respuestas
-    console.log("Respuesta del correo al administrador:", adminResponse);
-    console.log("Respuesta del correo al usuario:", userResponse);
+    // Logs de éxito
+    console.log("Correo enviado al administrador:", adminResponse);
+    console.log("Correo enviado al usuario:", userResponse);
 
     // Responder con éxito
     return NextResponse.json(
@@ -77,12 +75,16 @@ export async function POST(req: Request) {
       { status: 200 }
     );
   } catch (error) {
-    console.error("Error al enviar correo:", error);
+    // Manejo robusto de errores
+    if (error instanceof Error) {
+      console.error("Error al enviar correo:", error.message);
+    } else {
+      console.error("Error desconocido:", error);
+    }
+
     return NextResponse.json(
       { error: "Hubo un error al enviar el mensaje." },
       { status: 500 }
     );
   }
 }
-
-
