@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
-import { MailerSend, EmailParams, Recipient, Sender } from "mailersend";
+import nodemailer from "nodemailer";
 
-const apiKey = process.env.MAILERSEND_API_KEY;
-
-if (!apiKey) {
-  throw new Error("MAILERSEND_API_KEY no está definido. Verifica tu archivo .env.");
-}
-
-const mailersend = new MailerSend({
-  apiKey,
+// Configurar el transporte SMTP con las variables de entorno
+const transporter = nodemailer.createTransport({
+  host: process.env.SMTP_HOST,
+  port: Number(process.env.SMTP_PORT) || 587, // Usa 465 si necesitas SSL
+  secure: false, // Cambia a `true` si usas el puerto 465
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
 });
 
 export async function POST(req: Request) {
@@ -25,31 +26,30 @@ export async function POST(req: Request) {
       );
     }
 
-    // Validar y asegurar que el asunto sea válido
+    // Validar el asunto
     const validSubjects = ["Reserva", "Información", "Otro"];
     const finalSubject = validSubjects.includes(subject) ? subject : "Otro";
 
-    // Configurar remitente y destinatarios
-    const sender = new Sender("reservas@clubhousepirque.cl", "Club House Pirque");
-
-    // Configuración de los correos
-    const adminEmailParams = new EmailParams()
-      .setFrom(sender)
-      .setTo([new Recipient("reservas@clubhousepirque.cl", "Administrador")])
-      .setSubject(`Nuevo mensaje de: ${name}`)
-      .setHtml(`
+    // Configurar el correo para el administrador
+    const adminMailOptions = {
+      from: `"Club House Pirque" <${process.env.SMTP_USER}>`,
+      to: process.env.ADMIN_EMAIL,
+      subject: `Nuevo mensaje de: ${name}`,
+      html: `
         <p><strong>Nombre:</strong> ${name}</p>
         <p><strong>Correo Electrónico:</strong> ${email}</p>
         <p><strong>Asunto:</strong> ${finalSubject}</p>
         <p><strong>Mensaje:</strong></p>
         <p>${message}</p>
-      `);
+      `,
+    };
 
-    const userEmailParams = new EmailParams()
-      .setFrom(sender)
-      .setTo([new Recipient(email, name)])
-      .setSubject("Confirmación: Hemos recibido tu mensaje")
-      .setHtml(`
+    // Configurar el correo para el usuario
+    const userMailOptions = {
+      from: `"Club House Pirque" <${process.env.SMTP_USER}>`,
+      to: email,
+      subject: "Confirmación: Hemos recibido tu mensaje",
+      html: `
         <p>Hola ${name},</p>
         <p>Gracias por contactarte con <strong>Club House Pirque</strong>. Hemos recibido tu mensaje y nos pondremos en contacto contigo lo antes posible.</p>
         <p><strong>Detalles de tu mensaje:</strong></p>
@@ -57,34 +57,28 @@ export async function POST(req: Request) {
         <p><strong>Mensaje:</strong> ${message}</p>
         <p>Saludos,</p>
         <p><strong>Club House Pirque</strong></p>
-      `);
+      `,
+    };
 
     // Enviar los correos de forma concurrente
     const [adminResponse, userResponse] = await Promise.all([
-      mailersend.email.send(adminEmailParams),
-      mailersend.email.send(userEmailParams),
+      transporter.sendMail(adminMailOptions),
+      transporter.sendMail(userMailOptions),
     ]);
 
-    // Logs de éxito
     console.log("Correo enviado al administrador:", adminResponse);
     console.log("Correo enviado al usuario:", userResponse);
 
-    // Responder con éxito
     return NextResponse.json(
       { message: "¡Correo enviado con éxito tanto al administrador como al usuario!" },
       { status: 200 }
     );
   } catch (error) {
-    // Manejo robusto de errores
-    if (error instanceof Error) {
-      console.error("Error al enviar correo:", error.message);
-    } else {
-      console.error("Error desconocido:", error);
-    }
-
+    console.error("Error al enviar correo:", error);
     return NextResponse.json(
       { error: "Hubo un error al enviar el mensaje." },
       { status: 500 }
     );
   }
 }
+

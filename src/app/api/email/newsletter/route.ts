@@ -1,5 +1,14 @@
 import { NextResponse } from "next/server";
-import { MailerSend, EmailParams, Sender, Recipient } from "mailersend";
+import nodemailer from "nodemailer";
+
+// Configurar el transporte SMTP con Gmail
+const transporter = nodemailer.createTransport({
+  service: "gmail", // Gmail maneja la configuración automáticamente
+  auth: {
+    user: process.env.SMTP_USER,
+    pass: process.env.SMTP_PASS,
+  },
+});
 
 export async function POST(req: Request) {
   try {
@@ -13,21 +22,24 @@ export async function POST(req: Request) {
       );
     }
 
-    const mailerSend = new MailerSend({
-      apiKey: process.env.MAILERSEND_API_KEY || "",
-    });
+    // Configurar los destinatarios
+    const mailOptions = {
+      from: `"Club House Pirque" <${process.env.SMTP_USER}>`,
+      to: email, // Cliente
+      cc: "reservas@clubhousepirque.cl", // Hotel recibe una copia
+      bcc: "admin@clubhousepirque.cl", // (Opcional) Admin recibe copia oculta
+      subject: "Gracias por suscribirte a Club House Pirque",
+      html: `
+        <p><strong>¡Gracias por suscribirte a nuestro boletín, ${name}!</strong></p>
+        <p>Recibirás noticias y ofertas exclusivas sobre <strong>Club House Pirque</strong>.</p>
+        <p>¡Esperamos verte pronto!</p>
+      `,
+      text: `¡Gracias por suscribirte a nuestro boletín, ${name}! Recibirás noticias y ofertas exclusivas sobre Club House Pirque. ¡Esperamos verte pronto!`,
+    };
 
-    const sentFrom = new Sender("reservas@clubhousepirque.cl", "Club House Pirque");
-    const recipients = [new Recipient(email, name)];
-
-    const emailParams = new EmailParams()
-      .setFrom(sentFrom)
-      .setTo(recipients)
-      .setSubject("Gracias por suscribirte a Club House Pirque")
-      .setHtml("<strong>¡Gracias por suscribirte a nuestro boletín!</strong>")
-      .setText("¡Gracias por suscribirte a nuestro boletín!");
-
-    await mailerSend.email.send(emailParams);
+    // Enviar el correo
+    const response = await transporter.sendMail(mailOptions);
+    console.log("Correo de suscripción enviado:", response);
 
     return NextResponse.json(
       { message: "¡Correo enviado con éxito!" },
