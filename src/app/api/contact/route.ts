@@ -3,14 +3,13 @@ import nodemailer from "nodemailer";
 
 // Configurar el transporte SMTP con las variables de entorno
 const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT) || 587, // Usa 465 si necesitas SSL
-  secure: false, // Cambia a `true` si usas el puerto 465
+  service: "gmail",
   auth: {
     user: process.env.SMTP_USER,
     pass: process.env.SMTP_PASS,
   },
 });
+
 
 export async function POST(req: Request) {
   try {
